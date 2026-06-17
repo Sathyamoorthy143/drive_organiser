@@ -1,0 +1,89 @@
+/* Tailwind CSS customizations */
+
+/* Add your custom styles here */
+body {
+  @apply bg-[#f0f2f5] text-[#1e293b];
+}
+
+/* Example custom classes */
+.dashboard-card {
+  @apply shadow-lg rounded-lg p-4;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); background-color: var(--pulse-color); }
+}
+
+.animated-element {
+  --pulse-color: var(--primary-focus);
+  animation: pulse 2s infinite;
+}
+
+/* Psychology color palette */
+:root {
+  --primary-trust: #2563eb;    /* Blue - trust */
+  --primary-growth: #10b981;   /* Green - growth */
+  --primary-creativity: #37761d; /* Dark green - creativity */
+  --primary-alert: #e74a5f;    /* Red - alert */
+  --primary-calm: #f0f2f5;     /* Light gray - calm */
+  --primary-focus: #2c3e50;    /* Dark blue - focus */
+
+  /* New psychology colors */
+  --primary-urgency: #dc3545;  /* Red - urgency */
+  --primary-optimism: #ffc107; /* Yellow - optimism */
+  --primary-curiosity: #28a745; /* Green - curiosity */
+  --primary-calmness: #6c757d;  /* Gray - calmness */
+  --primary-professionalism: #6c757d; /* Professional blue-gray */
+}
+
+/* New custom colors */
+  --primary-joy: #ffeb3b;
+  --primary-reflection: #90caf9;
+  --primary-passion: #e91e63;
+  --primary-innovation: #2196f3;
+  --primary-peace: #4caf50;
+
+/* Psychology section styling */
+.psychology-section {
+  --section-color: var(--primary-trust);
+  transition: background-color 0.3s ease;
+}
+
+.psychology-section:hover {
+  --section-color: var(--primary-focus);
+  background-color: var(--primary-focus);
+  box-shadow: 0 0 10px var(--primary-focus);
+}
+
+/* Color psychology classes */
+.email-section {
+  --section-color: var(--primary-trust);
+}
+.drive-section {
+  --section-color: var(--primary-growth);
+}
+
+/* Animation colors */
+.animated-element {
+  --pulse-color: var(--primary-focus);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); background-color: var(--pulse-color); }
+}
+
+/* Add flex alignment for better section layout */
+  .dashboard-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }

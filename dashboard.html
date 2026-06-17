@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multi-Gmail Dashboard</title>
+    <script src="https://apis.google.com/js/api.js"></script>
+</head>
+<body>
+    <h1 class="text-2xl font-bold mb-4">Email Activity Dashboard</h1>
+    <div class="dashboard-section psychology-section email-section" id="email-section">
+      <h2 class="text-xl font-semibold text-[#2563eb] mb-2">📧 Gmail Activity</h2>
+      <div class="animated-element">Loading email data...</div>
+    </div>
+
+    <h1 class="text-2xl font-bold mb-4 mt-8">Drive Space Dashboard</h1>
+    <div class="dashboard-section psychology-section drive-section" id="drive-section">
+      <h2 class="text-xl font-semibold text-[#10b981] mb-2">💾 Drive Usage</h2>
+      <div class="animated-element">Loading drive data...</div>
+    </div>
+
+    <button id="signInButton">Sign in with Google</button>
+
+    <!-- Tailwind CDN (provides utility classes) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom stylesheet -->
+    <link href="e:/PROJECT/drive_organiser/css/styles.css" rel="stylesheet">
+
+<script src="https://unpkg.com/framer-motion@latest/umd/framer.motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="e:/PROJECT/drive_organiser/js/main.js"></script>
+
+<!-- Minimal custom styles (additional styling is in css/styles.css) -->
+<style>
+  body {
+    font-family: sans-serif;
+    background: #f0f2f5;
+    padding: 2rem;
+  }
+
+  .dashboard-section {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  /* Simple pulse animation without Tailwind */
+  .animated-element {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @font-face {
+    font-family: 'Inter', sans-serif;
+    src: url('https://fonts.gstatic.com/s/inter/v15/ComicNeue-Regular.woff2') format('woff2');
+  }
+
+  h2 {
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 1px;
+  }
+</style>
+
+<script>
+  // Initialize Framer Motion
+  const motion = framer.motion;
+
+  // Example animation for sign-in button
+  const signInButton = motion.div({
+    id: 'signInButton',
+    variants: {
+      hover: { scale: 1.05, transition: { duration: 150 }}
+    }
+  });
+
+  // Example 3D cube using SVG
+  const cube = motion.svg({
+    id: '3d-cube',
+    width: '100px',
+    height: '100px',
+    viewBox: '0 0 100 100',
+    children: [
+      motion.rect({
+        x: 0, y: 0, width: 100, height: 100,
+        variants: {
+          spin: { transform: 'rotateY(360deg)' }
+        }
+      })
+    ]
+  });
+
+  // Add event listeners
+  document.getElementById('signInButton').addEventListener('click', handleSignIn);
+  signInButton.renderTo('#signInButton');
+  cube.renderTo('#3d-cube');
+
+  function handleSignIn() {
+    gapi.load('client:auth2', function() {
+        gapi.auth2.init({
+            client_id: 'YOUR_CLIENT_ID'
+        });
+        const auth2 = gapi.auth2.getAuthInstance();
+        auth2.signIn().then(function() {
+            // Fetch Gmail activity
+            fetchGmailActivity(auth2);
+            // Fetch Drive space info
+            fetchDriveSpaceInfo(auth2);
+        });
+    });
+  }
+
+  function fetchGmailActivity(auth2) {
+      // Implement Gmail API calls here
+      // Example: gapi.client.load('gmail', 'v1', function() { ... });
+  }
+
+  function fetchDriveSpaceInfo(auth2) {
+      // Implement Drive API calls here
+      // Example: gapi.client.load('drive', 'v3', function() { ... });
+  }
+
+  // Add fade-in animation for sections
+  const emailSection = motion.div({
+    id: 'email-section',
+    variants: {
+      visible: { opacity: 1, transition: { duration: 800 }}
+    }
+  });
+
+  // Add color psychology effects
+  const driveSection = motion.div({
+    id: 'drive-section',
+    variants: {
+      active: { backgroundColor: '#e2f0c7' }
+    }
+  });
+
+  // Initialize animations
+  emailSection.renderTo('#email-section');
+  driveSection.renderTo('#drive-section');
+</script>
+</body>
+</html>
